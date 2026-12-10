@@ -62,3 +62,8 @@ int main(void) {
  
 // * Run the code
 // * g++ --std=c++20 practice.cpp -o output && ./output
+
+/*
+git push --force --all
+git push --force --tags
+*/
