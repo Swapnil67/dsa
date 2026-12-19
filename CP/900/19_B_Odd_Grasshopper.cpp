@@ -1,43 +1,6 @@
 /*
  * Odd Grasshopper
  * 
- * Description  : A grasshopper starts at an initial coordinate x0 on a 1D numeric axis. 
- *                In the i-th minute (for i = 1, 2, ..., n), the grasshopper makes a 
- *                jump of distance exactly i. The direction depends on the parity of its 
- *                current coordinate before the jump:
- *                - If the current coordinate is EVEN, it jumps to the LEFT (subtracts i).
- *                - If the current coordinate is ODD, it jumps to the RIGHT (adds i).
- *                Determine the grasshopper's final coordinate after exactly n jumps.
- * 
- * Constraints  : 
- *                - 1 <= t <= 10^4 (Number of test cases)
- *                - -10^14 <= x0 <= 10^14
- *                - 0 <= n <= 10^14
- * 
- * Example 1    :
- * Input        : x0 = 0, n = 1
- * Output       : -1
- * Explanation  : At minute 1, the grasshopper is at 0 (even). It jumps left by 1. 
- *                Final position: 0 - 1 = -1.
- * 
- * Example 2    :
- * Input        : x0 = 0, n = 2
- * Output       : 1
- * Explanation  : At minute 1, it is at 0 (even) -> jumps left by 1 to -1. 
- *                At minute 2, it is at -1 (odd) -> jumps right by 2. 
- *                Final position: -1 + 2 = 1.
- * 
- * Example 3    :
- * Input        : x0 = 10, n = 10
- * Output       : 11
- * Explanation  : After tracking the alternating odd/even jumps up to 10 minutes, 
- *                the coordinate lands at 11.
- * 
- * Example 4    :
- * Input        : x0 = 10, n = 0
- * Output       : 10
- * Explanation  : With 0 jumps, the grasshopper stays at its initial position.
- *
  * https://codeforces.com/problemset/problem/1607/B
 */
 
@@ -107,7 +70,7 @@ int main(void) {
 }
 
 // * Run the code
-// * g++ --std=c++20 19-odd-grasshopper.cpp -o output && ./output
+// * g++ --std=c++20 19_B_Odd_Grasshopper.cpp -o output && ./output
 
 // * testcases
 /*
