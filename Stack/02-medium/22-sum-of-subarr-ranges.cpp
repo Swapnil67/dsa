@@ -50,13 +50,13 @@ void getSmallerElements(vector<int>& nums, vector<int>& pse,
     int n = nums.size();
     stack<int> st;
     for (int i = 0; i < n; ++i) {
-        while (!st.empty() && nums[st.top()] >= nums[i]) {
-            nse[st.top()] = i;
-            st.pop();
-        }
-        if (!st.empty())
-            pse[i] = st.top();
-        st.push(i);
+      while (!st.empty() && nums[st.top()] >= nums[i]) {
+        nse[st.top()] = i;
+        st.pop();
+      }
+      if (!st.empty())
+        pse[i] = st.top();
+      st.push(i);
     }
 }
 
