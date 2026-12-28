@@ -75,15 +75,13 @@ bool dfs(int i, int j, string &s, string &p, vector<vector<int>> &dp) {
 
   bool match = i < m && (s[i] == p[j] || p[j] == '.');
   if (j + 1 < n && p[j + 1] == '*') {
-    // * (j + 2) is skip the '*' move forward with 'p'
-    // * (i + 1) is use the '*' move forward with 's'
+    // * Option 1: Skip 'x*' (0 occurrences) -> j + 2
+    // * Option 2: Match 'x' (1+ occurrences) -> i + 1, stay at j
     return dp[i][j] = dfs(i, j + 2, s, p, dp) ||
                       (match && dfs(i + 1, j, s, p, dp));
+  } else {
+    return dp[i][j] = (match && dfs(i + 1, j + 1, s, p, dp));
   }
-  if (match) {
-    return dp[i][j] = dfs(i + 1, j + 1, s, p, dp);
-  }
-  return dp[i][j] = false;
 }
 
 // * ------------------------- Approach: Brute Force Approach -------------------------
@@ -203,4 +201,4 @@ int main(void) {
 }
  
 // * Run the code
-// * g++ --std=c++17 04-regular-expression-matching.cpp -o output && ./output
+// * g++ --std=c++20 04-regular-expression-matching.cpp -o output && ./output
