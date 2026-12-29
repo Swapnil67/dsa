@@ -55,8 +55,7 @@
 * Here our answer will be a + 2.     ((x ^ b ^ (a + 1)) & (a + 1) two extra elements we added to our answer)
 */
 
-#include<vector>
-#include<iostream>
+#include <iostream>
 
 using namespace std;
 typedef long long ll;
@@ -85,13 +84,12 @@ ll solve(void) {
   if (arr_xor == b) {
     // * If it matches, the length of the array is a
     return a;
-  }
-  else if ((arr_xor ^ b) != a) { // * not MeX
+  } else if ((arr_xor ^ b) != a) { // * not MeX
     // * If XOR of arr_xor and b is not equal to a, the length is a + 1
-    return a + 1LL;
-  }
-  else {
-    // * Otherwise, the length is a + 2
+    return a + 1LL; // * (x ^ (x ^ b))
+  } else {
+    // * (x ^ (x ^ b) ^ ((a + 1) ^ (a + 1)))
+    // * (x ^ x) ^ b ^ ((a + 1) ^ (a + 1))
     return a + 2LL;
   }
 } 
